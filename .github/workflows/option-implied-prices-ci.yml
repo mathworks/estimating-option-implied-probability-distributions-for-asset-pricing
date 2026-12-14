@@ -45,8 +45,9 @@ jobs:
         uses: matlab-actions/run-command@v3
         with:
             command: |
-                openProject( pwd );
-                runtests()
+                addpath( genpath( "tbx" ) )
+                s = testsuite( "tests" );
+                assertSuccess( runtests( s ) );
 
   package-and-release-toolbox:
     needs: run-tests
