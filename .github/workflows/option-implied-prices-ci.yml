@@ -47,7 +47,7 @@ jobs:
             command: |
                 addpath( genpath( "tbx" ) )
                 s = testsuite( "tests" );
-                assertSuccess( runtests( s ) );
+                assertSuccess( run( s ) );
 
   package-and-release-toolbox:
     needs: run-tests
