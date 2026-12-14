@@ -17,7 +17,7 @@ Test = [
 
 [[package]]
 name = "Option_Implied_Prices"
-version = "1.1.1"
+version = "1.1.2"
 id = "3a2b9314-160e-42ec-8edb-a53982107c65"
 display-name = "Estimating Option-Implied Probability Distributions for Asset Pricing"
 description = "Forecasting the performance of an asset and quantifying the uncertainty associated with such a forecast is a difficult task: one that is frequently made more difficult by a shortage of observed market data. This example illustrates one approach for creating a price forecast based on option price data. This toolbox contains the code and examples for the technical article 'Estimating Option-Implied Probability Distributions for Asset Pricing'."

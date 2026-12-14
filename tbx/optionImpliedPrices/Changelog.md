@@ -1,5 +1,13 @@
 # Release notes
 
+## Version 1.1.2
+* Added direct toolbox download links and installation verification
+  instructions to the README.
+* Added a build check for consistency between the versions in
+  `Contents.m` and `matlab.toml`.
+* Enabled impacted-test execution and XML test and coverage reports.
+* Required release-tag validation on every package build.
+
 ## Version 1.1.1
 * Corrected package ID
 

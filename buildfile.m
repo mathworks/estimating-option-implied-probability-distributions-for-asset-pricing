@@ -1,5 +1,5 @@
 function plan = buildfile()
-%buildfile Build file for the Estimating Option-Implied Probability 
+%buildfile Build file for the Estimating Option-Implied Probability
 % Distributions for Asset Pricing toolbox.
 
 % Copyright 2015-2026 The MathWorks, Inc.
@@ -22,7 +22,7 @@ plan("clean") = matlab.buildtool.tasks.CleanTask();
 % Add the check task group.
 plan("check:code") = matlab.buildtool.tasks.CodeIssuesTask( prj, ...
     "IncludeSubfolders", true, ...
-    "Configuration", "factory", ...    
+    "Configuration", "factory", ...
     "Description", ...
     "Assert that there are no code issues in the project.", ...
     "ErrorThreshold", 0, ...
@@ -34,11 +34,18 @@ plan("check:project") = matlab.buildtool.Task( ...
     "Actions", @checkProject, ...
     "Inputs", prj );
 
+plan("check:version") = matlab.buildtool.Task( ...
+    "Description", "Check Contents.m and matlab.toml versions match", ...
+    "Actions", @checkVersion );
+
 % Add a test task.
 plan("test") = matlab.buildtool.tasks.TestTask( tests, ...
     "Strict", true, ...
     "Description", "Assert that all project tests pass.", ...
     "SourceFiles", code, ...
+    "RunOnlyImpactedTests", true, ...
+    "TestResults", ".buildtool/test-results.xml", ...
+    "CodeCoverageResults", ".buildtool/coverage.xml", ...
     "Dependencies", "check" );
 
 % Add a task to export the main script as a PDF.
@@ -55,6 +62,10 @@ plan("package") = matlab.buildtool.tasks.PackageTask( ...
     "Dependencies", "doc" );
 plan("package").Actions(end+1) = @versionPackage;
 
+% Recheck the release tag on every package build.
+plan("package").DisableIncremental = true;
+plan("package").DisableOutputCache = true;
+
 end % buildfile
 
 function name = tbxname()
@@ -63,6 +74,15 @@ function name = tbxname()
 name = "optionImpliedPrices";
 
 end % tbxname
+
+function [versionName, versionString] = toolboxVersion()
+%TOOLBOXVERSION Read the toolbox name and version from Contents.m.
+
+v = ver( tbxname() );
+versionName = v(1).Name;
+versionString = v(1).Version;
+
+end % toolboxVersion
 
 function checkProject( ~ )
 %CHECKPROJECT Identify and report any project issues.
@@ -87,9 +107,27 @@ end % if
 assert( all( passed ), ...
     "buildfile:checkProject:ProjectCheckFailed", ...
     "At least one project check has failed. " + ...
-    "Resolve the failure(s) shown above to continue." )    
+    "Resolve the failure(s) shown above to continue." )
 
 end % checkProject
+
+function checkVersion( ~ )
+%CHECKVERSION Ensure Contents.m and matlab.toml versions match.
+
+[versionName, versionString] = toolboxVersion();
+
+% Check package version for consistency.
+toml = string( splitlines( fileread( "matlab.toml" ) ) );
+versionLine = toml(startsWith( toml, "version = " ));
+tomlVersion = strip( extractAfter( versionLine, "version = " ), ...
+    "both", """" );
+assert( versionString == tomlVersion, ...
+    "buildfile:checkVersion:VersionPackageMismatch", ...
+    "%s version %s (from Contents.m) does not " + ...
+    "match the package version %s (in matlab.toml).", ...
+    versionName, versionString, tomlVersion )
+
+end % checkVersion
 
 function exportPDF( context )
 %EXPORTPDF Generate a PDF version of the main example script.
@@ -107,32 +145,18 @@ export( docIn, docOut, ...
 end % exportPDF
 
 function versionPackage( ~ )
-%VERSIONPACKAGE Ensure consistency between version sources.
-
-v = ver( tbxname() );
-versionName = v(1).Name;
-versionString = v(1).Version;
-
-% Check package version for consistency.
-toml = string( splitlines( fileread( "matlab.toml" ) ) );
-versionLine = toml(startsWith( toml, "version = " ));
-tomlVersion = strip( extractAfter( versionLine, "version = " ), ...
-    "both", """" );
-assert( versionString == tomlVersion, ...
-    "buildfile:versionPackage:VersionPackageMismatch", ...
-    "%s version %s (from Contents.m) does not " + ...
-    "match the package version %s (in matlab.toml).", ...
-    versionName, versionString, tomlVersion )
+%VERSIONPACKAGE Ensure the package version matches the release tag.
 
 % Check version and tag compatibility for release.
-if strcmp( getenv( "GITHUB_ACTIONS" ), "true" )    
+if strcmp( getenv( "GITHUB_ACTIONS" ), "true" )
+    [versionName, versionString] = toolboxVersion();
     ref = string( getenv( "GITHUB_REF" ) );
     gitTagNumber = extractAfter( ref, "refs/tags/v" );
     assert( versionString == gitTagNumber, ...
         "buildfile:versionPackage:VersionTagMismatch", ...
         "%s package version %s (from Contents.m) does not " + ...
         "match the current Git tag number (%s).", ...
-        versionName, versionString, gitTagNumber )    
+        versionName, versionString, gitTagNumber )
 end % if
 
 end % versionPackage

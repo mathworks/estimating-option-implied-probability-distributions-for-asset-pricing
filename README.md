@@ -21,15 +21,19 @@ The main steps in this workflow are:
 ![](readme/FanChart.png)
 
 ## Installation and Getting Started
+
 The examples are provided as a [MATLAB toolbox](https://www.mathworks.com/help/matlab/matlab_prog/create-and-share-custom-matlab-toolboxes.html).
-1. Download the toolbox installer (the `Option_Implied_Prices.mltbx` file) from the `Releases` section on GitHub.
-2. Double-click on the `Option_Implied_Prices.mltbx` file to install the toolbox.
-3. Open the main example script: `>> edit DistributionsForAssetPricing`
-4. The examples rely on simulated option price data created by the function `generateSampleOptionData`.
+
+1. Download the latest toolbox file ([`Option_Implied_Prices.mltbx`](https://github.com/mathworks/estimating-option-implied-probability-distributions-for-asset-pricing/releases/latest/download/Option_Implied_Prices.mltbx)), or an earlier version from the [Releases](https://github.com/mathworks/estimating-option-implied-probability-distributions-for-asset-pricing/releases) section on GitHub.
+2. Double-click on the toolbox installer (the `Option_Implied_Prices.mltbx` file) to install the toolbox.
+3. Verify the toolbox installation by entering `>> ver optionImpliedPrices` at the MATLAB command line.
+4. Open the main example script by entering `>> edit DistributionsForAssetPricing` at the MATLAB command line.
+
+The examples rely on simulated option price data created by the function `generateSampleOptionData`.
 
 ### [MathWorks&reg;](https://www.mathworks.com) Product Requirements
 
-This example requires MATLAB R2025a or a later release.
+The installed toolbox requires MATLAB R2025a or a later release.
 - [MATLAB&reg;](https://www.mathworks.com/products/matlab.html)
 - [Statistics and Machine Learning Toolbox&trade;](https://www.mathworks.com/products/statistics.html)
 - [Optimization Toolbox&trade;](https://www.mathworks.com/products/optimization.html)
