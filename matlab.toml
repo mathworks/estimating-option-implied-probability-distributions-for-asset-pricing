@@ -1,4 +1,4 @@
-name = "Estimating Option-Implied Probability Distributions for Asset Pricing"
+name = "Option-Implied Prices"
 
 [folders]
 path = [
