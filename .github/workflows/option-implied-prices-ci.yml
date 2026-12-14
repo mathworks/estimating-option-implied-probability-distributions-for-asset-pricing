@@ -15,12 +15,12 @@ jobs:
     strategy:
       matrix:
         platform: [ubuntu-latest, windows-latest]
-        matlab-version: [R2025b, R2026a]
+        matlab-version: [R2025a, R2025b, R2026a, R2026b, latest-including-prelease]
     runs-on: ${{ matrix.platform }}    
     continue-on-error: false
     steps:
       - name: Check out the repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Start a display server for jobs running on Linux
         if: ${{ matrix.platform == 'ubuntu-latest' }}
@@ -45,12 +45,13 @@ jobs:
         uses: matlab-actions/run-tests@v3
 
   package-and-release-toolbox:
+    needs: run-tests
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     
     steps:
     - name: Check out the repository
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     - name: Extract version from tag
       shell: bash
@@ -61,6 +62,7 @@ jobs:
     - name: Set up MATLAB on the runner
       uses: matlab-actions/setup-matlab@v3
       with:
+        release: R2026b
         products: >
             MATLAB            
             Statistics_and_Machine_Learning_Toolbox
@@ -88,7 +90,7 @@ jobs:
                 delimiter, tempFile, delimiter );
             system( systemCommand );
             delete( tempFile )
-            buildtool package -skip test -skip check
+            buildtool package
 
     - name: Release toolbox
       uses: softprops/action-gh-release@v3

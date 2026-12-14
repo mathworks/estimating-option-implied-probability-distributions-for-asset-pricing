@@ -1,5 +1,5 @@
 % Option-Implied Prices
-% Version 1.0.9 (R2026a) 16-Jun-2026
+% Version 1.1.0 (R2026b) 14-Dec-2026
 %
 % DistributionsForAssetPricing - Main example script
 % generateSampleOptionData     - Function to create example data
