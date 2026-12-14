@@ -42,7 +42,11 @@ jobs:
           release: ${{ matrix.matlab-version }}
 
       - name: Run the toolbox tests
-        uses: matlab-actions/run-tests@v3
+        uses: matlab-actions/run-command@v3
+        with:
+            command: |
+                openProject( pwd );
+                runtests()
 
   package-and-release-toolbox:
     needs: run-tests
