@@ -17,8 +17,8 @@ Test = [
 
 [[package]]
 name = "Option_Implied_Prices"
-version = "1.1.0"
-id = "cbd46d80-07d3-4b3f-8f75-78272f782e94"
+version = "1.1.1"
+id = "3a2b9314-160e-42ec-8edb-a53982107c65"
 display-name = "Estimating Option-Implied Probability Distributions for Asset Pricing"
 description = "Forecasting the performance of an asset and quantifying the uncertainty associated with such a forecast is a difficult task: one that is frequently made more difficult by a shortage of observed market data. This example illustrates one approach for creating a price forecast based on option price data. This toolbox contains the code and examples for the technical article 'Estimating Option-Implied Probability Distributions for Asset Pricing'."
 summary = "This toolbox contains the MATLAB code for the technical article \"Estimating Option-Implied Probability Distributions for Asset Pricing\"."

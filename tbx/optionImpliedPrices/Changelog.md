@@ -1,5 +1,8 @@
 # Release notes
 
+## Version 1.1.1
+* Corrected package ID
+
 ## Version 1.1.0
 * Migrated project and packaging configuration to `matlab.toml`,
   requiring MATLAB R2026b for development and release builds.
