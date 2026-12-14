@@ -17,6 +17,6 @@ end % classdef
 
 function runScript()
 
-DistributionsForAssetPricing
+run( "../tbx/optionImpliedPrices/DistributionsForAssetPricing" )
 
 end % runScript
